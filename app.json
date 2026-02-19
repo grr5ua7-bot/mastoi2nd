@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Mastoi Sports",
+    "slug": "user-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "assets/icon.png"
+,
+    "scheme": "mastoisports",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png"
+,
+
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/3b83bfc1-2493-41f3-b137-0b16572dffb4"
+    },
+    "runtimeVersion": "1.0.0",
+    "android": {
+      "package": "com.anonymous.mastoisports",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#E6F4FE",
+        "monochromeImage": "./assets/images/icon.png"
+      }
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-build-properties"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3b83bfc1-2493-41f3-b137-0b16572dffb4"
+      }
+    },
+    "owner": "gautam1122"
+  }
+}

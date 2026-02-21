@@ -1,16 +1,13 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image, Modal, ScrollView } from 'react-native';
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Drawer } from 'expo-router/drawer';
 import { DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
 import { useRouter } from 'expo-router';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase/firebase';
 
-
-
 function CustomDrawerContent(props: any) {
   const router = useRouter();
-  const [showPriceList, setShowPriceList] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -36,51 +33,12 @@ function CustomDrawerContent(props: any) {
         {/* Navigation Items */}
         <DrawerItemList {...props} />
 
-        {/* Price List Button */}
-        <TouchableOpacity
-          style={styles.priceListBtn}
-          onPress={() => setShowPriceList(true)}
-        >
-          <Text style={styles.priceListIcon}>💰</Text>
-          <Text style={styles.priceListText}>Price List</Text>
-        </TouchableOpacity>
-
         {/* Logout Button */}
         <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
           <Text style={styles.logoutIcon}>🚪</Text>
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </DrawerContentScrollView>
-
-      {/* Price List Modal */}
-      <Modal
-        visible={showPriceList}
-        animationType="slide"
-        transparent={true}
-        onRequestClose={() => setShowPriceList(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>💰 Price List</Text>
-              <TouchableOpacity
-                style={styles.closeBtn}
-                onPress={() => setShowPriceList(false)}
-              >
-                <Text style={styles.closeBtnText}>✕</Text>
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
-              <Image
-                source={require('../../assets/price-list.jpg')}
-                style={styles.priceListImage}
-                resizeMode="contain"
-              />
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
     </View>
   );
 }
@@ -91,26 +49,29 @@ export default function TabLayout() {
       drawerContent={(props) => <CustomDrawerContent {...props} />}
       screenOptions={{
         drawerStyle: {
-          backgroundColor: '#0f172a',
+          backgroundColor: '#000000',
           width: 280,
         },
         drawerActiveTintColor: '#1a73e8',
-        drawerInactiveTintColor: '#64748b',
+        drawerInactiveTintColor: '#94a3b8',
+        drawerActiveBackgroundColor: 'rgba(26, 115, 232, 0.15)',
         drawerLabelStyle: {
           marginLeft: -16,
-          fontSize: 15,
-          fontWeight: '600',
+          fontSize: 16,
+          fontWeight: '700',
         },
         drawerItemStyle: {
-          borderRadius: 8,
-          marginHorizontal: 8,
+          borderRadius: 10,
+          marginHorizontal: 10,
+          paddingVertical: 4,
         },
         headerStyle: {
-          backgroundColor: '#0f172a',
+          backgroundColor: '#000000',
         },
         headerTintColor: '#fff',
         headerTitleStyle: {
           fontWeight: 'bold',
+          fontSize: 18,
         },
       }}
     >
@@ -119,7 +80,9 @@ export default function TabLayout() {
         options={{
           drawerLabel: 'Home',
           title: '🏠 Home',
-          drawerIcon: ({ color }) => <Text style={{ fontSize: 20 }}>🏠</Text>,
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '🏠' : '🏚️'}</Text>
+          ),
         }}
       />
       <Drawer.Screen
@@ -127,7 +90,9 @@ export default function TabLayout() {
         options={{
           drawerLabel: 'Create Order',
           title: '➕ Create Order',
-          drawerIcon: ({ color }) => <Text style={{ fontSize: 20 }}>➕</Text>,
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '➕' : '✚'}</Text>
+          ),
         }}
       />
       <Drawer.Screen
@@ -135,7 +100,19 @@ export default function TabLayout() {
         options={{
           drawerLabel: 'My Orders',
           title: '📦 My Orders',
-          drawerIcon: ({ color }) => <Text style={{ fontSize: 20 }}>📦</Text>,
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '📦' : '📋'}</Text>
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="chat"
+        options={{
+          drawerLabel: 'Chat',
+          title: '💬 Chat',
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '💬' : '💭'}</Text>
+          ),
         }}
       />
       <Drawer.Screen
@@ -143,7 +120,9 @@ export default function TabLayout() {
         options={{
           drawerLabel: 'Analytics',
           title: '📊 Analytics',
-          drawerIcon: ({ color }) => <Text style={{ fontSize: 20 }}>📊</Text>,
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '📊' : '📈'}</Text>
+          ),
         }}
       />
       <Drawer.Screen
@@ -151,7 +130,9 @@ export default function TabLayout() {
         options={{
           drawerLabel: 'Settings',
           title: '⚙️ Settings',
-          drawerIcon: ({ color }) => <Text style={{ fontSize: 20 }}>⚙️</Text>,
+          drawerIcon: ({ focused }) => (
+            <Text style={{ fontSize: 26 }}>{focused ? '⚙️' : '🔧'}</Text>
+          ),
         }}
       />
       <Drawer.Screen
@@ -176,121 +157,64 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   drawerHeader: {
-    padding: 20,
-    paddingTop: 50,
-    backgroundColor: '#1e293b',
-    borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    padding: 24,
+    paddingTop: 60,
+    backgroundColor: '#0a0a0a',
+    borderBottomWidth: 2,
+    borderBottomColor: '#1a1a1a',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 16,
   },
   logoContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 90,
+    height: 90,
+    borderRadius: 45,
     backgroundColor: '#1a73e8',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
+    shadowColor: '#1a73e8',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    elevation: 8,
   },
   logoIcon: {
-    fontSize: 40,
+    fontSize: 48,
   },
   drawerTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 4,
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#ffffff',
+    marginBottom: 6,
+    letterSpacing: 1,
   },
   drawerSubtitle: {
-    fontSize: 12,
-    color: '#64748b',
+    fontSize: 13,
+    color: '#94a3b8',
     fontWeight: '600',
-  },
-  priceListBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    marginHorizontal: 8,
-    marginTop: 8,
-    borderRadius: 8,
-    backgroundColor: '#1e293b',
-    borderWidth: 1,
-    borderColor: '#334155',
-  },
-  priceListIcon: {
-    fontSize: 20,
-    marginRight: 16,
-  },
-  priceListText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#fff',
+    letterSpacing: 0.5,
   },
   logoutBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    marginHorizontal: 8,
-    marginTop: 8,
-    borderRadius: 8,
-    backgroundColor: 'rgba(239,68,68,0.1)',
-    borderWidth: 1,
+    padding: 18,
+    marginHorizontal: 10,
+    marginTop: 20,
+    marginBottom: 20,
+    borderRadius: 10,
+    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    borderWidth: 2,
     borderColor: '#ef4444',
   },
   logoutIcon: {
-    fontSize: 20,
+    fontSize: 24,
     marginRight: 16,
   },
   logoutText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
+    fontWeight: '700',
     color: '#ef4444',
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.9)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    width: '90%',
-    maxHeight: '80%',
-    backgroundColor: '#1e293b',
-    borderRadius: 20,
-    overflow: 'hidden',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#334155',
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  closeBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#ef4444',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  closeBtnText: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  modalBody: {
-    flex: 1,
-  },
-  priceListImage: {
-    width: '100%',
-    aspectRatio: 0.7,
+    letterSpacing: 0.5,
   },
 });
